@@ -1,0 +1,33 @@
+# Replace the fields below with your package metadata.
+# For rattler-build v1 recipe format reference, see:
+# https://rattler-build.prefix.dev/latest/reference/recipe_file/
+
+context:
+  version: "0.1.0"
+
+package:
+  name: my-package
+  version: ${{ version }}
+
+build:
+  number: 0
+  script:
+    - mkdir -p $PREFIX/bin
+    - echo '#!/bin/bash' > $PREFIX/bin/my-package
+    - echo 'echo "Hello from my-package!"' >> $PREFIX/bin/my-package
+    - chmod +x $PREFIX/bin/my-package
+
+requirements:
+  host: []
+  run: []
+
+tests:
+  - script:
+      - my-package
+
+about:
+  summary: A generic template package
+  description: |
+    Replace this recipe with your actual package.
+  license: MIT
+  homepage: https://github.com/YOUR_ORG/YOUR_REPO
